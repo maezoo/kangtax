@@ -1,6 +1,7 @@
 @use "./reset.scss";
 @use "./header.scss";
 @use "./footer.scss";
+@use "./responsive.scss";
 
 
 :root {
@@ -16,6 +17,8 @@
   --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --ft-color: #aaa;
 }
+
+
 
 * {
   margin: 0;
@@ -77,3 +80,14 @@ a {
   margin: 0 auto;
   padding: 0 24px;
 }
+
+
+
+
+
+
+
+
+
+
+

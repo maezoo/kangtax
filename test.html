@@ -1,499 +1,390 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>세무 법인 컨설팅 - Single Page Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>세무 법인 컨설팅 - Single Page Website</title>
 
-<style>
-:root {
-    --primary-color: #3b82f6; 
-    --text-color: #000000;
-    --text-muted: #666666;
-    --bg-gray: #f5f5f5;
-    --header-height: 85px;
-    --transition-speed: 0.3s;
-}
-
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-}
-
-body{
-    background: var(--bg-gray);
-    color: #333;
-}
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@500;700&display=swap">
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="main.js"></script>
 
 
+    <style>
+       
+        :root {
+            --primary-color: #3b82f6;
+            --text-color: #000000;
+            --text-muted: #666666;
+            --bg-gray: #f5f5f5;
+            --header-height: 85px;
+            --transition-speed: 0.3s;
+        }
 
-/* ==========================================================================
-   Header & Navigation Style
-   ========================================================================== */
-header { 
-    background-color: #fff; 
-    width: 100%; 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    z-index: 1000; 
-    height: var(--header-height);
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
-    backdrop-filter: blur(5px); 
-    -webkit-backdrop-filter: blur(5px);
-    border-bottom: 1px solid #1e2948; 
-    display: flex;
-    align-items: center;
-}
 
-header .hd-inner { 
-    display: flex; 
-    width: 100%; 
-    height: auto; 
-    max-width: 1500px; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin: 0 auto; 
-    padding: 0 24px; 
-    transition: all .4s ease; 
-}
+        main {
+            margin-top: var(--header-height);
+            height: 150vh;
+        }
 
-.logo-section { 
-    width: auto; 
-    padding: 20px 0; 
-    height: auto; 
-    box-sizing: border-box; 
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
-}
+        .page {
+            display: none;
+            min-height: calc(100vh - var(--header-height));
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
 
-.logo {
-    background: none;
-    border: none;
-    cursor: pointer;
-    display: block;
-}
+        .page.active {
+            display: flex;
+            animation: fade .4s ease-out forwards;
+        }
 
-.logo .logo-txt {
-    font-size: 30px;
-    font-weight: bold;
-    color: var(--text-color);
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
+        .sub-content {
+            display: none;
+            text-align: center;
+        }
 
-.header img { 
-    height: 45px; 
-    width: auto; 
-    display: block; 
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
-}
+        .sub-content.active {
+            display: block;
+            animation: fade .3s ease-out;
+        }
 
-/* 스크롤 다운 시 축소(Shrink) */
-header.shrink { 
-    height: 60px;
-    background-color: rgba(255, 255, 255, 0.15); 
-    backdrop-filter: blur(10px); 
-    -webkit-backdrop-filter: blur(10px); 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
-}
+        .page h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
 
-header.shrink img { 
-    height: 32px; 
-}
+        .page p {
+            font-size: 20px;
+            color: var(--text-muted);
+        }
 
-header.shrink .logo-txt {
-    font-size: 24px; 
-}
+        #company {
+            background: #fff7ef;
+        }
 
-header.shrink .logo-section { 
-    padding: 15px 0; 
-}
+        #tax-booking {
+            background: #eef5ff;
+        }
 
-/* ==========================================================================
-   메뉴 및 LNB 레이아웃 시스템 (★ 클릭 시 사라짐 로직 보완)
-   ========================================================================== */
-.menu{
-    display: flex;
-    list-style: none;
-    position: relative;
-    z-index: 10;
-}
+        #tax-refund {
+            background: #eefcef;
+        }
 
-.menu > li{
-    position: relative;
-}
+        #consulting {
+            background: #f9f3ff;
+        }
 
-.menu-btn {
-    background: none;
-    border: none;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text-color);
-    letter-spacing: -0.5px;
-    cursor: pointer;
-    padding: 15px 25px;
-    display: block;
-    white-space: nowrap;
-    transition: color 0.2s ease, font-weight 0.2s ease, padding 0.4s ease;
-}
+        #incorporation {
+            background: #f2f2f2;
+        }
 
-.menu-btn:hover,
-.menu-btn:focus,
-.menu > li.active .menu-btn {
-    background: none !important;
-    font-weight: 600 !important;
-    color: var(--primary-color) !important; 
-    outline: none;
-}
+        #cs-center {
+            background: #eafcff;
+        }
 
-header.shrink .menu-btn {
-    padding: 10px 25px;
-}
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
 
-/* LNB 감싸는 랩퍼 기본 스타일 */
-.lnb-wrap {
-    position: absolute;
-    left: 50%;
-    z-index: 20;
-    top: 100%;
-    transform: translateX(-50%) translateY(10px);
-    max-height: 0;
-    opacity: 0;
-    visibility: hidden;
-    overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
-}
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-/* [호버/포커스 조건] hide 클래스가 없을 때만 열리도록 제안 */
-.menu > li:hover .lnb-wrap:not(.hide),
-.menu > li:focus-within .lnb-wrap:not(.hide) {
-    visibility: visible;
-    opacity: 1;
-    max-height: 300px;
-    transform: translateX(-50%) translateY(0);
-}
+        @media(max-width:768px) {
+            /* header {
+                height: auto;
+            }
 
-.lnb{
-    min-width: 170px;
-    background: #fff;
-    border-radius: 0px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02);
-    list-style: none;
-    border: 1px solid #eee;
-}
+            header .hd-inner {
+                flex-direction: column;
+                padding: 10px;
+            }
 
-.lnb a{
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    padding: 11px 20px;
-    font-size: 13.5px;
-    color: #333;
-    font-weight: 500;
-    letter-spacing: -0.5px;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
-    text-decoration: none;
-    text-align: center;
-    transition: color 0.2s ease, font-weight 0.2s ease, background 0.2s ease;
-}
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
 
-.lnb a:hover,
-.lnb a:focus{
-    background: var(--primary-color) !important;
-    color: #fff !important;
-    text-shadow: none;
-    padding: 11px 20px !important;
-    outline: none;
-}
+            .menu-btn {
+                font-size: 14px;
+                padding: 10px 15px;
+            }
 
-/* ==========================================================================
-   Main & Contents Region
-   ========================================================================== */
-main{
-    margin-top: var(--header-height);
-}
+            header.shrink .menu-btn {
+                padding: 10px 15px;
+            }
 
-.page{
-    display: none;
-    min-height: calc(100vh - var(--header-height));
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
+            .page h1 {
+                font-size: 40px;
+            }
 
-.page.active{
-    display: flex;
-    animation: fade .4s ease-out forwards;
-}
-
-.sub-content {
-    display: none;
-    text-align: center;
-}
-
-.sub-content.active {
-    display: block;
-    animation: fade .3s ease-out;
-}
-
-.page h1{
-    font-size: 60px;
-    margin-bottom: 20px;
-}
-
-.page p{
-    font-size: 20px;
-    color: var(--text-muted);
-}
-
-#company{background: #fff7ef;}
-#tax-booking{background: #eef5ff;}
-#tax-refund{background: #eefcef;}
-#consulting{background: #f9f3ff;}
-#incorporation{background: #f2f2f2;}
-#cs-center{background: #eafcff;}
-
-@keyframes fade{
-    from{ opacity: 0; transform: translateY(15px); }
-    to{ opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:768px){
-    header { height: auto; }
-    header .hd-inner { flex-direction: column; padding: 10px; }
-    .menu{ flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-    .menu-btn { font-size: 14px; padding: 10px 15px; }
-    header.shrink .menu-btn { padding: 10px 15px; }
-    .page h1{ font-size: 40px; }
-    .lnb-wrap { display: none; } 
-}
-</style>
+            .lnb-wrap {
+                display: none;
+            } */
+        }
+    </style>
 </head>
+
 <body>
 
-<header id="main-header">
-    <div class="hd-inner">
-        <div class="logo-section">
-            <button type="button" class="logo" data-page="company">
-                <span class="logo-txt">LOGO</span>
-            </button>
+    <header id="main-header">
+        <div class="hd-inner">
+            <div class="logo-section">
+                <button type="button" class="logo" data-page="company">
+                    <img src="images/logo_bk.png" alt="">
+                </button>
+            </div>
+
+            <nav aria-label="메인 메뉴">
+                <ul class="menu" role="tablist">
+                    <li class="active" data-page="company">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="true"
+                            aria-controls="company">회사소개</button>
+                        <div class="lnb-wrap">
+                            <ul class="lnb">
+                                <li><a href="#" data-sub="com-greeting">인사말</a></li>
+                                <li><a href="#" data-sub="com-map">오시는길</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li data-page="tax-booking">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="false"
+                            aria-controls="tax-booking">세무기장</button>
+                        <div class="lnb-wrap">
+                            <ul class="lnb">
+                                <li><a href="#" data-sub="tax-guide">기장안내</a></li>
+                                <li><a href="#" data-sub="tax-service">서비스안내</a></li>
+                                <li><a href="#" data-sub="tax-consult">세무상담</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li data-page="tax-refund">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="false"
+                            aria-controls="tax-refund">세금환급</button>
+                        <div class="lnb-wrap">
+                            <ul class="lnb">
+                                <li><a href="#" data-sub="refund-request">경정청구</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li data-page="consulting">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="false"
+                            aria-controls="consulting">맞춤컨설팅</button>
+                    </li>
+
+                    <li data-page="incorporation">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="false"
+                            aria-controls="incorporation">법인전환</button>
+                    </li>
+
+                    <li data-page="cs-center">
+                        <button type="button" class="menu-btn" role="tab" aria-selected="false"
+                            aria-controls="cs-center">고객센터</button>
+                        <div class="lnb-wrap">
+                            <ul class="lnb">
+                                <li><a href="#" data-sub="cs-apply">상담신청</a></li>
+                                <li><a href="#" data-sub="cs-notice">공지사항</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-btn">
+                <ul>
+                    <li class="hamburger"><span><i class="fa fa-bars" aria-hidden="true"></i></span></li>
+                </ul>
+            </div>
         </div>
-        
-        <nav aria-label="메인 메뉴">
-            <ul class="menu" role="tablist">
-                <li class="active" data-page="company">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="true" aria-controls="company">회사소개</button>
-                    <div class="lnb-wrap">
-                        <ul class="lnb">
-                            <li><a href="#" data-sub="com-greeting">인사말</a></li>
-                            <li><a href="#" data-sub="com-map">오시는길</a></li>
-                        </ul>
-                    </div>
-                </li>
-                
-                <li data-page="tax-booking">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="false" aria-controls="tax-booking">세무기장</button>
-                    <div class="lnb-wrap">
-                        <ul class="lnb">
-                            <li><a href="#" data-sub="tax-guide">기장안내</a></li>
-                            <li><a href="#" data-sub="tax-service">서비스안내</a></li>
-                            <li><a href="#" data-sub="tax-consult">세무상담</a></li>
-                        </ul>
-                    </div>
-                </li>
-                
-                <li data-page="tax-refund">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="false" aria-controls="tax-refund">세금환급</button>
-                    <div class="lnb-wrap">
-                        <ul class="lnb">
-                            <li><a href="#" data-sub="refund-request">경정청구</a></li>
-                        </ul>
-                    </div>
-                </li>
-                
-                <li data-page="consulting">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="false" aria-controls="consulting">맞춤컨설팅</button>
-                </li>
-                
-                <li data-page="incorporation">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="false" aria-controls="incorporation">법인전환</button>
-                </li>
-                
-                <li data-page="cs-center">
-                    <button type="button" class="menu-btn" role="tab" aria-selected="false" aria-controls="cs-center">고객센터</button>
-                    <div class="lnb-wrap">
-                        <ul class="lnb">
-                            <li><a href="#" data-sub="cs-apply">상담신청</a></li>
-                            <li><a href="#" data-sub="cs-notice">공지사항</a></li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-        </nav>
+    </header>
+
+    <div class="mobile-nav">
+        <div class="mn-inner">
+            <div class="nav-wrap">
+                <div class="logo">
+                    <div class="mob-logo"><a href="/main">強仁 ┃ 전체메뉴</a></div>
+                    <div class="modal-close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></div>
+                </div>
+                <div>
+                    {GROUP_lnb_vc}
+                </div>
+            </div>
+        </div>
     </div>
-</header>
 
-<main>
-    <section id="company" class="page active" role="tabpanel" aria-label="회사소개">
-        <div id="com-greeting" class="sub-content active">
-            <h1>인사말</h1>
-            <p>신뢰를 바탕으로 함께 성장하는 파트너가 되겠습니다.</p>
-        </div>
-        <div id="com-map" class="sub-content">
-            <h1>오시는길</h1>
-            <p>지하철역 3번 출구 앞, 오시는 길 안내입니다.</p>
-        </div>
-    </section>
-    
-    <section id="tax-booking" class="page" role="tabpanel" aria-label="세무기장">
-        <div id="tax-guide" class="sub-content active">
-            <h1>기장안내</h1>
-            <p>복잡하고 어려운 세무기장, 체계적으로 관리해 드립니다.</p>
-        </div>
-        <div id="tax-service" class="sub-content">
-            <h1>서비스안내</h1>
-            <p>업종별 맞춤형 세무 대리 서비스를 만나보세요.</p>
-        </div>
-        <div id="tax-consult" class="sub-content">
-            <h1>세무상담</h1>
-            <p>전문 세무사가 직접 답변해 드리는 1:1 상담 안내입니다.</p>
-        </div>
-    </section>
-    
-    <section id="tax-refund" class="page" role="tabpanel" aria-label="세금환급">
-        <div id="refund-request" class="sub-content active">
-            <h1>경정청구</h1>
-            <p>지난 5년간 놓친 세금, 정당하게 돌려받을 수 있도록 도와드립니다.</p>
-        </div>
-    </section>
-    
-    <section id="consulting" class="page" role="tabpanel" aria-label="맞춤컨설팅">
-        <div class="sub-content active">
-            <h1>맞춤컨설팅</h1>
-            <p>기업의 상황과 성장 단계에 맞는 최적의 금융·경영 솔루션을 제공합니다.</p>
-        </div>
-    </section>
-    
-    <section id="incorporation" class="page" role="tabpanel" aria-label="법인전환">
-        <div class="sub-content active">
-            <h1>법인전환</h1>
-            <p>개인사업자의 현명한 선택, 세금 절감과 대외 신용도 상승을 위한 최적의 법인전환 솔루션입니다.</p>
-        </div>
-    </section>
-    
-    <section id="cs-center" class="page" role="tabpanel" aria-label="고객센터">
-        <div id="cs-apply" class="sub-content active">
-            <h1>상담신청</h1>
-            <p>궁금한 점이 있으시다면 언제든 편하게 상담을 신청해 주세요.</p>
-        </div>
-        <div id="cs-notice" class="sub-content">
-            <h1>공지사항</h1>
-            <p>새로운 소식 및 세무 정보를 알려드립니다.</p>
-        </div>
-    </section>
-</main>
 
-<script>
-    const menus = document.querySelectorAll(".menu > li");
-const pages = document.querySelectorAll(".page");
-const logo = document.querySelector(".logo");
-const header = document.getElementById("main-header");
 
-// 스크롤 시 상단 헤더 슬림화 스크립트 연동
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        header.classList.add("shrink");
-    } else {
-        header.classList.remove("shrink");
-    }
-});
+    <main>
+        <section id="company" class="page active" role="tabpanel" aria-label="회사소개">
+            <div id="com-greeting" class="sub-content active">
+                <h1>인사말</h1>
+                <p>신뢰를 바탕으로 함께 성장하는 파트너가 되겠습니다.</p>
+            </div>
+            <div id="com-map" class="sub-content">
+                <h1>오시는길</h1>
+                <p>지하철역 3번 출구 앞, 오시는 길 안내입니다.</p>
+            </div>
+        </section>
 
-// 전체 페이지 및 하위 세부 콘텐츠 제어 함수
-function switchPage(pageId, subId = null) {
-    if (!pageId) return;
-    
-    // [핵심 해결책] 페이지가 바뀔 때 모든 드롭다운의 hide 클래스를 먼저 리셋합니다.
-    document.querySelectorAll(".lnb-wrap").forEach(wrap => {
-        wrap.classList.remove("hide");
-    });
-    
-    menus.forEach(item => {
-        const btn = item.querySelector(".menu-btn");
-        if(item.dataset.page === pageId) {
-            item.classList.add("active");
-            if(btn) btn.setAttribute("aria-selected", "true");
-        } else {
-            item.classList.remove("active");
-            if(btn) btn.setAttribute("aria-selected", "false");
-        }
-    });
+        <section id="tax-booking" class="page" role="tabpanel" aria-label="세무기장">
+            <div id="tax-guide" class="sub-content active">
+                <h1>기장안내</h1>
+                <p>복잡하고 어려운 세무기장, 체계적으로 관리해 드립니다.</p>
+            </div>
+            <div id="tax-service" class="sub-content">
+                <h1>서비스안내</h1>
+                <p>업종별 맞춤형 세무 대리 서비스를 만나보세요.</p>
+            </div>
+            <div id="tax-consult" class="sub-content">
+                <h1>세무상담</h1>
+                <p>전문 세무사가 직접 답변해 드리는 1:1 상담 안내입니다.</p>
+            </div>
+        </section>
 
-    pages.forEach(page => {
-        if(page.id === pageId) {
-            page.classList.add("active");
-            
-            const subContents = page.querySelectorAll(".sub-content");
-            if(subContents.length > 0) {
-                subContents.forEach(sub => {
-                    if (subId) {
-                        if (sub.id === subId) sub.classList.add("active");
-                        else sub.classList.remove("active");
-                    } else {
-                        if (sub === subContents[0]) sub.classList.add("active");
-                        else sub.classList.remove("active");
-                    }
-                });
+        <section id="tax-refund" class="page" role="tabpanel" aria-label="세금환급">
+            <div id="refund-request" class="sub-content active">
+                <h1>경정청구</h1>
+                <p>지난 5년간 놓친 세금, 정당하게 돌려받을 수 있도록 도와드립니다.</p>
+            </div>
+        </section>
+
+        <section id="consulting" class="page" role="tabpanel" aria-label="맞춤컨설팅">
+            <div class="sub-content active">
+                <h1>맞춤컨설팅</h1>
+                <p>기업의 상황과 성장 단계에 맞는 최적의 금융·경영 솔루션을 제공합니다.</p>
+            </div>
+        </section>
+
+        <section id="incorporation" class="page" role="tabpanel" aria-label="법인전환">
+            <div class="sub-content active">
+                <h1>법인전환</h1>
+                <p>개인사업자의 현명한 선택, 세금 절감과 대외 신용도 상승을 위한 최적의 법인전환 솔루션입니다.</p>
+            </div>
+        </section>
+
+        <section id="cs-center" class="page" role="tabpanel" aria-label="고객센터">
+            <div id="cs-apply" class="sub-content active">
+                <h1>상담신청</h1>
+                <p>궁금한 점이 있으시다면 언제든 편하게 상담을 신청해 주세요.</p>
+            </div>
+            <div id="cs-notice" class="sub-content">
+                <h1>공지사항</h1>
+                <p>새로운 소식 및 세무 정보를 알려드립니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const menus = document.querySelectorAll(".menu > li");
+        const pages = document.querySelectorAll(".page");
+        const logo = document.querySelector(".logo");
+        const header = document.getElementById("main-header");
+
+        // 스크롤 시 상단 헤더 슬림화 스크립트 연동
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                header.classList.add("shrink");
+            } else {
+                header.classList.remove("shrink");
             }
-        } else {
-            page.classList.remove("active");
-        }
-    });
-}
+        });
 
-// 1. GNB 대메뉴 클릭 이벤트
-menus.forEach(menu => {
-    const btn = menu.querySelector(".menu-btn");
-    btn.addEventListener("click", () => {
-        switchPage(menu.dataset.page);
-    });
-    
-    // 기존의 불완전했던 mouseleave 이벤트는 삭제했습니다.
-});
+        // 전체 페이지 및 하위 세부 콘텐츠 제어 함수
+        function switchPage(pageId, subId = null) {
+            if (!pageId) return;
 
-// 2. LNB 하위 메뉴 클릭 이벤트
-const lnbLinks = document.querySelectorAll(".lnb a");
-lnbLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-        e.preventDefault(); 
-        const parentLi = link.closest(".menu > li"); 
-        const subId = link.dataset.sub;
-        const currentWrap = link.closest(".lnb-wrap");
-        
-        // 1. 우선 클릭된 드롭다운을 즉시 숨깁니다.
-        if (currentWrap) {
-            currentWrap.classList.add("hide");
-        }
-        
-        // 2. 페이지를 전환합니다. (이 내부에서 lnb-wrap들의 hide가 자동으로 복구됩니다)
-        if(parentLi && subId) {
-            switchPage(parentLi.dataset.page, subId);
-        }
-        
-        // 키보드 포커스 강제 해제
-        link.blur();
-    });
-});
+            // [핵심 해결책] 페이지가 바뀔 때 모든 드롭다운의 hide 클래스를 먼저 리셋합니다.
+            document.querySelectorAll(".lnb-wrap").forEach(wrap => {
+                wrap.classList.remove("hide");
+            });
 
-// 3. 로고 클릭 시 첫 화면(회사소개)으로 이동
-logo.addEventListener("click", () => {
-    switchPage("company");
-});
-</script>
+            menus.forEach(item => {
+                const btn = item.querySelector(".menu-btn");
+                if (item.dataset.page === pageId) {
+                    item.classList.add("active");
+                    if (btn) btn.setAttribute("aria-selected", "true");
+                } else {
+                    item.classList.remove("active");
+                    if (btn) btn.setAttribute("aria-selected", "false");
+                }
+            });
+
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    page.classList.add("active");
+
+                    const subContents = page.querySelectorAll(".sub-content");
+                    if (subContents.length > 0) {
+                        subContents.forEach(sub => {
+                            if (subId) {
+                                if (sub.id === subId) sub.classList.add("active");
+                                else sub.classList.remove("active");
+                            } else {
+                                if (sub === subContents[0]) sub.classList.add("active");
+                                else sub.classList.remove("active");
+                            }
+                        });
+                    }
+                } else {
+                    page.classList.remove("active");
+                }
+            });
+        }
+
+        // 1. GNB 대메뉴 클릭 이벤트
+        menus.forEach(menu => {
+            const btn = menu.querySelector(".menu-btn");
+            btn.addEventListener("click", () => {
+                switchPage(menu.dataset.page);
+            });
+
+            // 기존의 불완전했던 mouseleave 이벤트는 삭제했습니다.
+        });
+
+        // 2. LNB 하위 메뉴 클릭 이벤트
+        const lnbLinks = document.querySelectorAll(".lnb a");
+        lnbLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const parentLi = link.closest(".menu > li");
+                const subId = link.dataset.sub;
+                const currentWrap = link.closest(".lnb-wrap");
+
+                // 1. 우선 클릭된 드롭다운을 즉시 숨깁니다.
+                if (currentWrap) {
+                    currentWrap.classList.add("hide");
+                }
+
+                // 2. 페이지를 전환합니다. (이 내부에서 lnb-wrap들의 hide가 자동으로 복구됩니다)
+                if (parentLi && subId) {
+                    switchPage(parentLi.dataset.page, subId);
+                }
+
+                // 키보드 포커스 강제 해제
+                link.blur();
+            });
+        });
+
+        // 3. 로고 클릭 시 첫 화면(회사소개)으로 이동
+        logo.addEventListener("click", () => {
+            switchPage("company");
+        });
+    </script>
 
 </body>
+
 </html>
